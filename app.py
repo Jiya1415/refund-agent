@@ -12,11 +12,11 @@ if not os.path.exists(DB_PATH):
 
 CSS = """<style>
 @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap');
-html,body{background:linear-gradient(135deg,#0c1328,#101a38 60%,#171340)!important;background-attachment:fixed}
-.stApp,[data-testid="stAppViewContainer"],[data-testid="stMain"],[data-testid="stHeader"]{background:transparent!important}
+.stApp{background:linear-gradient(135deg,#0c1328,#101a38 60%,#171340) fixed!important}
+[data-testid="stAppViewContainer"],[data-testid="stMain"],[data-testid="stHeader"]{background:transparent!important}
 #MainMenu,footer{visibility:hidden}
 .stMarkdown,.stButton button,textarea,.stTabs button{font-family:'Bricolage Grotesque',system-ui,sans-serif!important}
-.block-container{max-width:1150px;padding-top:2rem}
+.block-container{max-width:1150px;padding-top:2rem;position:relative;z-index:1}
 .hero h1{font-size:clamp(2.2rem,5.5vw,4rem);line-height:1.03;letter-spacing:-.03em;font-weight:800;color:#e8edff;margin:.2em 0;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
 .hero .g{background:linear-gradient(90deg,#5b8cff,#2fd3b0);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{color:#9aa7cc;font-size:1.1rem;max-width:56ch}
