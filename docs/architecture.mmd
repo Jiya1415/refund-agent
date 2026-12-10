@@ -1,0 +1,16 @@
+flowchart TB
+    C["Customer message"] --> UI["Streamlit app<br/>chat, approval queue, audit log"]
+    UI --> A["Agent loop (agent.py)<br/>retries and 60s timeout"]
+    A <-->|"asks for tools, gets results"| M["Gemini model<br/>reads the policy and decides"]
+    A -->|"runs the requested tool"| G
+    subgraph G["tools.py: rules enforced in plain Python"]
+        direction LR
+        T1["get_order"]
+        T2["check_policy"]
+        T3["issue_refund<br/>blocks ineligible, duplicate,<br/>over-price, over 5000"]
+        T4["escalate_to_human"]
+    end
+    G --> DB[("SQLite<br/>orders, refunds, audit_log")]
+    T4 --> Q["Human approval queue"]
+    Q -->|"Approve or Reject"| DB
+    style G fill:#eef6ff,stroke:#4a90d9
