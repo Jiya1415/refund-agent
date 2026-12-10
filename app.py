@@ -54,7 +54,7 @@ CSS = """<style>
 .cnt::after{content:counter(n)}
 @keyframes cnt{to{--n:var(--t)}}
 @supports (animation-timeline:view()){.cnt{animation-timeline:view();animation-range:entry 0% cover 45%}}
-.cat{position:fixed;right:18px;bottom:18px;z-index:99;font-size:58px;line-height:1;animation:catbob 2.4s ease-in-out infinite;pointer-events:auto;cursor:pointer}
+.cat{position:fixed;right:18px;bottom:76px;z-index:999;font-size:58px;line-height:1;animation:catbob 2.4s ease-in-out infinite;pointer-events:auto;cursor:pointer}
 .cat i{position:absolute;right:70px;bottom:44px;font:600 13px/1.35 'Bricolage Grotesque',sans-serif;font-style:normal;background:#141d3a;color:#e8edff;border:2px solid #7b93ff;border-radius:16px 16px 4px 16px;padding:8px 12px;width:max-content;max-width:190px;animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes catbob{50%{transform:translateY(-8px) rotate(-5deg)}}
 @keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
