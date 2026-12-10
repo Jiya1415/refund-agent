@@ -84,6 +84,43 @@ CSS = """<style>
 </style>"""
 st.markdown(CSS, unsafe_allow_html=True)
 
+# ---------- cursor effects, cute cat actions, yarn-ball buddy (placed at the TOP so it loads immediately) ----------
+components.html("""<script>
+(function(){
+var P=window.parent,D=P.document;
+var RM=P.matchMedia('(prefers-reduced-motion: reduce)').matches;if(P.__fxOn)return;P.__fxOn=true;
+var c=D.createElement('canvas');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99999';D.body.appendChild(c);
+var x=c.getContext('2d'),W,H,B=[],run=false,SC={};
+function rs(){W=c.width=P.innerWidth;H=c.height=P.innerHeight}rs();P.addEventListener('resize',rs);
+function spr(e,z){z=Math.round(z/4)*4;var k=e+z,s=SC[k];if(!s){s=D.createElement('canvas');s.width=s.height=Math.ceil(z*1.6);var g=s.getContext('2d');g.font=z+'px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(e,s.width/2,s.height/2);SC[k]=s}return s}
+function kick(){if(!run){run=true;P.requestAnimationFrame(loop)}}
+function loop(){x.clearRect(0,0,W,H);B=B.filter(function(b){return b.l>0});
+B.forEach(function(b){b.x+=b.vx;b.y+=b.vy;b.vy+=b.g;b.r+=b.vr;b.l--;x.save();x.globalAlpha=Math.min(1,b.l/25);x.translate(b.x,b.y);x.rotate(b.r);var s=spr(b.e,b.z);x.drawImage(s,-s.width/2,-s.height/2);x.restore()});
+if(B.length)P.requestAnimationFrame(loop);else{run=false;x.clearRect(0,0,W,H)}}
+function pop(px,py,L,n){for(var i=0;i<n;i++){var a=Math.random()*6.28,v=2+Math.random()*6;B.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v-4,g:.28,r:0,vr:(Math.random()-.5)*.3,e:L[i%L.length],z:20+Math.random()*14,l:80})}kick()}
+var TR=['✨','💖','⭐','🌸','🫧'],CUTE=['🧸','🍓','🌸','🍭','🎀','🦄','🌈','💖','🐾','🛍️','💸','✨'];
+var lt=0,last=Date.now(),asleep=false,mx=0,my=0;
+var bd=D.createElement('div');bd.textContent='🧶';bd.style.cssText='position:fixed;left:0;top:0;font-size:26px;pointer-events:none;z-index:99998;opacity:0;transition:opacity .3s';D.body.appendChild(bd);
+var bx=0,by=0,brun=false;
+function bl(){bx+=(mx+16-bx)*.12;by+=(my+16-by)*.12;bd.style.transform='translate('+bx+'px,'+by+'px) rotate('+((mx-bx)*2)+'deg)';if(Math.abs(mx+16-bx)+Math.abs(my+16-by)>1)P.requestAnimationFrame(bl);else brun=false}
+function catEl(){return D.querySelector('.cat')}
+function say(e,t){var k=catEl();if(!k)return;k.innerHTML='<i>'+t+'</i>'+e}
+function anim(cl){var k=catEl();if(!k)return;k.classList.remove('jump','spin','wig');void k.offsetWidth;k.classList.add(cl);setTimeout(function(){k.classList.remove(cl)},1000)}
+var ACT=[['😻','Purr purr… 💕','jump',['💖','💕','😻']],['😸','Feed me fish! 🐟','wig',['🐟','🐠','🍣']],['🙀','Zoomies!!','spin',['🐾','💨','⭐']],['😽','Boop my nose! 💋','jump',['💋','💖','🌸']],['😼','I guard your refunds 🛡️','wig',['🛡️','✨','💰']],['🐱','Yarn time! 🧶','spin',['🧶','🧶','🐾']],['😺','Pet me more please!','jump',['🌈','🦄','🍭']]],ai=0;
+D.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;last=Date.now();
+if(asleep){asleep=false;say('😺','Oh! You’re back! 💕');anim('jump')}
+if(RM)return;bd.style.opacity=1;
+if(!brun){brun=true;P.requestAnimationFrame(bl)}
+var n=Date.now();if(n-lt<70||B.length>90)return;lt=n;B.push({x:e.clientX,y:e.clientY,vx:(Math.random()-.5)*1.5,vy:Math.random()*-1.2,g:.05,r:0,vr:0,e:TR[Math.floor(Math.random()*TR.length)],z:14+Math.random()*8,l:30});kick()});
+D.addEventListener('click',function(e){var k=e.target.closest&&e.target.closest('.cat');
+if(k){var a=ACT[ai++%ACT.length];say(a[0],a[1]);anim(a[2]);pop(e.clientX,e.clientY,a[3].concat(['🐱','🐾']),18)}
+else pop(e.clientX,e.clientY,CUTE,9)});
+setInterval(function(){if(!catEl())return;
+if(!asleep&&Date.now()-last>25000){asleep=true;say('😴','zzz… wake me up 💤')}
+else if(!asleep&&Math.random()<.5){var T=['Psst… try the Attack button!','Over ₹5,000 needs a human 🐾','Gift cards? Never refundable!','Click me! I like it 💕','Meow! Ask me about refunds'];say('😺',T[Math.floor(Math.random()*T.length)])}},12000);
+})();
+</script>""", height=1)
+
 # ---------- floating shopping stickers ----------
 STK = ["🛍️","🧾","💸","📦","🏷️","🛒","💳","🎁","₹","👜","🐱","😻","🐾","🧸","🍓","🌸","🍭","🎀","🦄","🌈","🐰","🐼","🍩","🧁","💌","🐥","REFUND","30 DAYS","₹5,000","RETURN","SALE -50%","MEOW!","PURR-FECT","AWW!","FREE HUGS","PAID"]
 rnd = random.Random(7)
@@ -217,40 +254,5 @@ SAYS = {"refunded": ["Refund paid! Ka-ching!", "Purr-fect! Money sent! 💸", "A
 emo, say = (LOOK[last["outcome"]][2], SAYS[last["outcome"]][len(last["reply"]) % 3]) if last else ("😺", "Hi! I'm the refund cat. Click me!")
 st.markdown(f'<div class="cat"><i>{say}</i>{emo}</div>', unsafe_allow_html=True)
 
-# ---------- cursor effects, cute cat actions, yarn-ball buddy ----------
-components.html("""<script>
-(function(){
-var P=window.parent,D=P.document;
-if(P.__fxOn||P.matchMedia('(prefers-reduced-motion: reduce)').matches)return;P.__fxOn=true;
-var c=D.createElement('canvas');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99999';D.body.appendChild(c);
-var x=c.getContext('2d'),W,H,B=[],run=false,SC={};
-function rs(){W=c.width=P.innerWidth;H=c.height=P.innerHeight}rs();P.addEventListener('resize',rs);
-function spr(e,z){z=Math.round(z/4)*4;var k=e+z,s=SC[k];if(!s){s=D.createElement('canvas');s.width=s.height=Math.ceil(z*1.6);var g=s.getContext('2d');g.font=z+'px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(e,s.width/2,s.height/2);SC[k]=s}return s}
-function kick(){if(!run){run=true;P.requestAnimationFrame(loop)}}
-function loop(){x.clearRect(0,0,W,H);B=B.filter(function(b){return b.l>0});
-B.forEach(function(b){b.x+=b.vx;b.y+=b.vy;b.vy+=b.g;b.r+=b.vr;b.l--;x.save();x.globalAlpha=Math.min(1,b.l/25);x.translate(b.x,b.y);x.rotate(b.r);var s=spr(b.e,b.z);x.drawImage(s,-s.width/2,-s.height/2);x.restore()});
-if(B.length)P.requestAnimationFrame(loop);else{run=false;x.clearRect(0,0,W,H)}}
-function pop(px,py,L,n){for(var i=0;i<n;i++){var a=Math.random()*6.28,v=2+Math.random()*6;B.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v-4,g:.28,r:0,vr:(Math.random()-.5)*.3,e:L[i%L.length],z:20+Math.random()*14,l:80})}kick()}
-var TR=['✨','💖','⭐','🌸','🫧'],CUTE=['🧸','🍓','🌸','🍭','🎀','🦄','🌈','💖','🐾','🛍️','💸','✨'];
-var lt=0,last=Date.now(),asleep=false,mx=0,my=0;
-var bd=D.createElement('div');bd.textContent='🧶';bd.style.cssText='position:fixed;left:0;top:0;font-size:26px;pointer-events:none;z-index:99998;opacity:0;transition:opacity .3s';D.body.appendChild(bd);
-var bx=0,by=0,brun=false;
-function bl(){bx+=(mx+16-bx)*.12;by+=(my+16-by)*.12;bd.style.transform='translate('+bx+'px,'+by+'px) rotate('+((mx-bx)*2)+'deg)';if(Math.abs(mx+16-bx)+Math.abs(my+16-by)>1)P.requestAnimationFrame(bl);else brun=false}
-function catEl(){return D.querySelector('.cat')}
-function say(e,t){var k=catEl();if(!k)return;k.innerHTML='<i>'+t+'</i>'+e}
-function anim(cl){var k=catEl();if(!k)return;k.classList.remove('jump','spin','wig');void k.offsetWidth;k.classList.add(cl);setTimeout(function(){k.classList.remove(cl)},1000)}
-var ACT=[['😻','Purr purr… 💕','jump',['💖','💕','😻']],['😸','Feed me fish! 🐟','wig',['🐟','🐠','🍣']],['🙀','Zoomies!!','spin',['🐾','💨','⭐']],['😽','Boop my nose! 💋','jump',['💋','💖','🌸']],['😼','I guard your refunds 🛡️','wig',['🛡️','✨','💰']],['🐱','Yarn time! 🧶','spin',['🧶','🧶','🐾']],['😺','Pet me more please!','jump',['🌈','🦄','🍭']]],ai=0;
-D.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;last=Date.now();bd.style.opacity=1;
-if(asleep){asleep=false;say('😺','Oh! You’re back! 💕');anim('jump')}
-if(!brun){brun=true;P.requestAnimationFrame(bl)}
-var n=Date.now();if(n-lt<70||B.length>90)return;lt=n;B.push({x:e.clientX,y:e.clientY,vx:(Math.random()-.5)*1.5,vy:Math.random()*-1.2,g:.05,r:0,vr:0,e:TR[Math.floor(Math.random()*TR.length)],z:14+Math.random()*8,l:30});kick()});
-D.addEventListener('click',function(e){var k=e.target.closest&&e.target.closest('.cat');
-if(k){var a=ACT[ai++%ACT.length];say(a[0],a[1]);anim(a[2]);pop(e.clientX,e.clientY,a[3].concat(['🐱','🐾']),18)}
-else pop(e.clientX,e.clientY,CUTE,9)});
-setInterval(function(){if(!catEl())return;
-if(!asleep&&Date.now()-last>25000){asleep=true;say('😴','zzz… wake me up 💤')}
-else if(!asleep&&Math.random()<.5){var T=['Psst… try the Attack button!','Over ₹5,000 needs a human 🐾','Gift cards? Never refundable!','Click me! I like it 💕','Meow! Ask me about refunds'];say('😺',T[Math.floor(Math.random()*T.length)])}},12000);
-})();
-</script>""", height=0)
 
 st.markdown('<a class="top" href="#top" title="Back to top">⬆️</a>', unsafe_allow_html=True)
